@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#FF9EB5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>MichiBurger — Buena Burga, Gran Michi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body data-theme="clasico">
+
+<div class="app">
+  <!-- HUD -->
+  <header class="hud">
+    <div class="hud-group">
+      <div class="pill day"><span>📅</span><span id="hudDay">Día 1</span></div>
+      <div class="pill orders"><span>🍔</span><span id="hudOrders">0/4</span></div>
+      <div class="pill coins"><span>🪙</span><span id="hudCoins">40</span></div>
+    </div>
+    <div class="hud-group">
+      <button class="icon-btn" id="btnSound" title="Sonido" aria-label="Sonido">🔊</button>
+      <button class="icon-btn" id="btnSettings" title="Tienda y ajustes" aria-label="Tienda y ajustes">⚙️</button>
+    </div>
+  </header>
+
+  <!-- CONTENEDOR DE VISTAS -->
+  <div class="views-wrap" id="viewsWrap">
+
+    <!-- VISTA 1: MOSTRADOR DEL LOCAL -->
+    <section class="view counter-view">
+      <div class="shop-stage">
+        <div class="awning"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="lights-row"><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div></div>
+
+        <div class="back-decor">
+          <div class="menu-board">
+            <strong>MENÚ</strong>
+            🍔 Clásica<br>🧀 Queso<br>🥬 Veggie<br>🐟 Atún
+          </div>
+          <div class="shop-window tod-0" id="shopWindow">
+            <div class="sun-moon"></div>
+            <div class="cloud" style="top:12px; left:18px;">☁️</div>
+            <div class="cloud" style="top:28px; right:20px; animation-delay:1.5s;">☁️</div>
+            <div class="stars" style="padding:8px 14px;">✦ &nbsp; &nbsp; ✧ &nbsp; &nbsp; ✦<br>&nbsp; ✧ &nbsp; &nbsp; ✦</div>
+            <div class="win-cross-v"></div>
+            <div class="win-cross-h"></div>
+          </div>
+          <div class="door-sign-wrap">
+            <div class="door-sign" id="doorSign">ABIERTO</div>
+            <div class="shop-name-mini" id="shopNameMini">MichiBurger</div>
+          </div>
+        </div>
+
+        <div class="streak-badge" id="streakBadge">🔥 Racha x2</div>
+        <div class="potted-plant">🪴</div>
+
+        <!-- Cliente actual -->
+        <div class="customer-stage">
+          <div class="speech-bubble hidden" id="speechBubble">
+            <div class="speech-name" id="speechName">Michi Cliente</div>
+            <div class="speech-text" id="speechText">¡Hola!</div>
+            <div class="speech-hint hidden" id="speechHint"></div>
+          </div>
+          <div class="customer-actor" id="customerActor"></div>
+        </div>
+
+        <!-- Mostrador -->
+        <div class="front-counter">
+          <div class="counter-row">
+            <div class="chef-mini">
+              <div class="svg-box" id="chefMiniWrap"></div>
+              <div class="chef-tag" id="chefTag">Bigotes</div>
+            </div>
+            <div class="counter-actions" id="counterActions">
+              <button class="btn-act btn-what" id="btnWhat" type="button">¿Cómo?</button>
+              <button class="btn-act btn-prep" id="btnPrep" type="button">¡Preparar! 🍳</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Persiana enrollable de abrir / cerrar local -->
+        <div class="shutter" id="shutter">
+          <div class="shutter-cat" id="shutterCat"></div>
+          <div class="shutter-badge">
+            <div class="big" id="shutterTitle">ABRIENDO...</div>
+            <div class="sub" id="shutterSub">Preparando la plancha ✨</div>
+          </div>
+        </div>
+
+        <div class="float-layer" id="floatLayerCounter"></div>
+      </div>
+    </section>
+
+    <!-- VISTA 2: ESTACIÓN DE PREPARACIÓN (COCINA) -->
+    <section class="view prep-view">
+      <div class="prep-reminder">
+        <div class="reminder-avatar" id="reminderAvatar"></div>
+        <div class="reminder-text">
+          <div id="reminderQuote"></div>
+          <div class="chips" id="reminderChips"></div>
+        </div>
+        <button class="reminder-back" id="btnBackCounter" type="button">↑ Local</button>
+      </div>
+
+      <div class="board-zone">
+        <div class="stack-count" id="stackCount">0 capas</div>
+        <div class="empty-tip" id="emptyTip">Tocá los ingredientes para armar 👇</div>
+        <div class="board-shadow">
+          <div class="burger-stack" id="burgerStack"></div>
+          <div class="cutting-board"></div>
+        </div>
+        <div class="float-layer" id="floatLayerPrep"></div>
+      </div>
+
+      <div class="ing-tray" id="ingTray"></div>
+
+      <div class="prep-bar">
+        <button class="prep-action undo" id="btnUndo" type="button">↩</button>
+        <button class="prep-action clear" id="btnClear" type="button">🗑️</button>
+        <button class="prep-action serve" id="btnServe" type="button"><span class="bell">🔔</span> ¡Servir!</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- ESCENA EXTERIOR CINEMATICA (ABRIR / CERRAR LOCAL) -->
+  <div class="exterior-overlay hidden" id="exteriorOverlay">
+    <div class="ext-sky morning" id="extSky"></div>
+    <div class="ext-stars">✦ ✧ ✦ ✧ ✦ ✧</div>
+    <div class="ext-celestial" id="extCelestial">☀️</div>
+    <div class="ext-clouds" id="extClouds">☁️</div>
+
+    <div class="ext-caption" id="extCaption">¡Por fin llegó el día!</div>
+
+    <div class="ext-building">
+      <div class="ext-sign" id="extSign">???</div>
+      <div class="ext-awning"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="ext-front-row">
+        <div class="ext-window-box">
+          <div class="ext-shutter down" id="extShutter"></div>
+          <div style="display:flex; height:100%; align-items:center; justify-content:center; font-size:32px; opacity:0.55;">🍔</div>
+        </div>
+        <div class="ext-door-box">
+          <div class="ext-door-glass"><div class="ext-door-sign closed" id="extDoorSign">CERRADO</div></div>
+          <div class="ext-knob"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ext-sidewalk">
+      <div class="ext-lamp">🏮</div>
+      <div class="ext-cat excited" id="extCat"></div>
+      <div class="ext-bush">🌳</div>
+    </div>
+
+    <div class="ext-input-panel hidden" id="extInputPanel">
+      <label class="field-label" for="extShopInput">¿Cómo se va a llamar tu hamburguesería?</label>
+      <div class="input-row">
+        <input class="cute-input" id="extShopInput" type="text" maxlength="20" placeholder="Ej: MichiBurger">
+        <button class="dice-btn" id="extDiceShop" type="button">🎲</button>
+      </div>
+      <button class="primary-cta" id="extConfirmShop" type="button" style="margin-top:2px;">¡Colgar el cartel! ✨</button>
+    </div>
+  </div>
+
+  <div id="toastHost"></div>
+</div>
+
+<!-- MODAL: ONBOARDING / PERSONALIZAR -->
+<div class="overlay" id="onboardingModal">
+  <div class="modal-card">
+    <h1 class="modal-title" id="obTitle">¡Abrí tu MichiBurger!</h1>
+    <p class="modal-sub" id="obSub">Nombrá a tu michi chef, elegí su skin y bautizá tu local</p>
+    <div class="hero-cat-wrap" id="obCatPreview"></div>
+
+    <span class="field-label">Skin de tu michi</span>
+    <div class="skin-grid" id="obSkinGrid"></div>
+
+    <label class="field-label" for="inputCatName">Nombre de tu michi</label>
+    <div class="input-row">
+      <input class="cute-input" id="inputCatName" type="text" maxlength="16" placeholder="Ej: Miso, Bigotes...">
+      <button class="dice-btn" id="diceCatName" type="button">🎲</button>
+    </div>
+
+    <div id="obShopFieldWrap" style="display:none;">
+      <label class="field-label" for="inputShopName">Nombre de tu hamburguesería</label>
+      <div class="input-row">
+        <input class="cute-input" id="inputShopName" type="text" maxlength="20" placeholder="Ej: MichiBurger">
+        <button class="dice-btn" id="diceShopName" type="button">🎲</button>
+      </div>
+    </div>
+
+    <button class="primary-cta" id="btnStartGame" type="button">¡Abrir Día 1! 🍔</button>
+  </div>
+</div>
+
+<!-- MODAL: CERTIFICADO OFICIAL DE APERTURA -->
+<div class="overlay hidden" id="certModal">
+  <div class="modal-card">
+    <div class="cert-card">
+      <span class="cert-ribbon">🐾 Certificado Oficial 🐾</span>
+      <div class="cert-title">Hamburguesería Habilitada</div>
+      <div class="cert-cat" id="certCatWrap"></div>
+      <div style="font-size:12px; font-weight:800; color:var(--ink-soft);">Otorgado al Chef Michi</div>
+      <div style="font-family:var(--font-display); font-size:19px; font-weight:700; color:var(--ink);" id="certCatName">Bigotes</div>
+      <div style="font-size:12px; font-weight:800; color:var(--ink-soft); margin-top:4px;">Dueño oficial de</div>
+      <div class="cert-shop" id="certShopName">MichiBurger</div>
+      <div class="cert-meta" id="certDate">Día 1 • ¡Listo para cocinar!</div>
+      <div class="cert-seal">🐾</div>
+    </div>
+    <button class="primary-cta" id="btnCertOpen" type="button">¡Firmar y Abrir el Local! 🎉</button>
+  </div>
+</div>
+
+<!-- MODAL: TICKET DE FIN DE DÍA -->
+<div class="overlay hidden" id="dayEndModal">
+  <div class="modal-card">
+    <div style="text-align:center; font-size:40px;" id="deEmoji">🌙😻</div>
+    <h2 class="modal-title" id="deTitle">¡Fin del Día 1!</h2>
+    <p class="modal-sub" id="deSub">Cerraste la persiana con éxito</p>
+
+    <div class="receipt" id="deReceipt"></div>
+
+    <button class="primary-cta mint" id="btnOpenShopModal" type="button">🛒 Mejoras e Ingredientes</button>
+    <button class="primary-cta" id="btnNextDay" type="button">☀️ Abrir Día 2</button>
+  </div>
+</div>
+
+<!-- MODAL: TIENDA / MEJORAS / TEMAS / AJUSTES -->
+<div class="overlay hidden" id="shopModal">
+  <div class="modal-card">
+    <h2 class="modal-title">🏪 Mejoras del Local</h2>
+    <p class="modal-sub">Desbloqueá ingredientes, temas y propinas</p>
+    <div class="shop-list" id="shopList"></div>
+    <button class="secondary-btn" id="btnEditCatFromShop" type="button">✏️ Cambiar skin o nombres</button>
+    <button class="secondary-btn" id="btnResetFromShop" type="button" style="color:#A63232; border-color:#E8B3B3;">🗑️ Reiniciar partida</button>
+    <button class="primary-cta" id="btnCloseShopModal" type="button">Listo ✨</button>
+  </div>
+</div>
+
+<script src="./game.js" defer></script>
+</body>
+</html>
